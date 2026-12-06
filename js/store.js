@@ -4,7 +4,7 @@
 import { FOODS } from './data/foods.js';
 
 const KEY = 'appli-sport';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export function defaults() {
   return {
@@ -22,6 +22,10 @@ export function defaults() {
     },
     foodOverrides: {},     // valeurs modifiées dans « Mes aliments », par id
     lastExport: null,      // date ISO du dernier export
+    // Étape 2 : séances
+    workouts: [],          // séances enregistrées
+    active: null,          // séance en cours (survit à un rechargement)
+    exNotes: {},           // ma note par exercice (réglage machine, sensation…)
   };
 }
 
@@ -46,7 +50,8 @@ export function migrate(data) {
   if (v > SCHEMA_VERSION) {
     throw new Error('Ces données viennent d’une version plus récente de l’appli. Mets l’appli à jour puis réessaie.');
   }
-  // Les futures migrations iront ici : if (v < 2) { … }
+  // v1 → v2 : ajout des séances (les valeurs par défaut sont complétées ci-dessous).
+  // Les futures migrations iront ici : if (v < 3) { … }
   fill(data, defaults());
   data.version = SCHEMA_VERSION;
   return data;

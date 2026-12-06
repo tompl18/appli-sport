@@ -11,6 +11,12 @@ import nutrition from './screens/nutrition.js';
 import suivi from './screens/suivi.js';
 import reglages from './screens/reglages.js';
 import aliments from './screens/aliments.js';
+import enCours from './screens/en-cours.js';
+import fin from './screens/fin.js';
+import courbe from './screens/courbe.js';
+import mois from './screens/mois.js';
+import { getState } from './store.js';
+import { keepAwake } from './wakelock.js';
 
 const TABS = [
   { id: 'aujourdhui', label: 'Aujourd’hui', icon: 'sun' },
@@ -29,6 +35,10 @@ const ROUTES = {
   suivi,
   reglages,
   'reglages/aliments': aliments,
+  'seance/en-cours': enCours,
+  'seance/fin': fin,
+  'seance/exercice': courbe,
+  'seance/mois': mois,
 };
 
 const view = document.getElementById('view');
@@ -66,6 +76,8 @@ function render(resetScroll = true) {
   if (resetScroll && key !== currentKey) window.scrollTo(0, 0);
   else window.scrollTo(0, y);
   currentKey = key;
+  // Écran allumé tant qu'une séance est en cours
+  keepAwake(!!getState().active);
 }
 
 function buildTabbar() {

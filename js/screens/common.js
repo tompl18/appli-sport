@@ -8,7 +8,14 @@ import { programInfo } from '../program.js';
  * En-tête d'écran.
  * kicker : petite ligne au-dessus du titre · back : { label, href } · right : HTML à droite.
  */
-export function header({ kicker = '', title, back, right = '', titleClass = '' }) {
+export function header({ kicker = '', title, back, right = '', titleClass = '', rightOnKicker = false }) {
+  if (rightOnKicker) {
+    return `
+    <header class="screen-head">
+      <div class="kicker-row"><p class="kicker">${kicker}</p><div class="screen-head-right">${right}</div></div>
+      <h1 class="screen-title ${titleClass}">${esc(title)}</h1>
+    </header>`;
+  }
   return `
     <header class="screen-head ${back ? 'has-back' : ''}">
       ${back ? `<a class="back" href="${back.href}">${icon('chevronLeft', 22)}<span>${esc(back.label)}</span></a>` : ''}

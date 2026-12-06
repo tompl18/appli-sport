@@ -2,7 +2,7 @@
 // IMPORTANT : à chaque modification de l'appli, augmenter VERSION.
 // L'iPhone détecte alors la nouvelle version et se met à jour tout seul.
 
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const CACHE = `appli-sport-${VERSION}`;
 
 const ASSETS = [
@@ -18,6 +18,12 @@ const ASSETS = [
   './js/ui.js',
   './js/program.js',
   './js/data/foods.js',
+  './js/data/workouts.js',
+  './js/training.js',
+  './js/session.js',
+  './js/chart.js',
+  './js/beep.js',
+  './js/wakelock.js',
   './js/screens/common.js',
   './js/screens/today.js',
   './js/screens/seance.js',
@@ -26,6 +32,10 @@ const ASSETS = [
   './js/screens/suivi.js',
   './js/screens/reglages.js',
   './js/screens/aliments.js',
+  './js/screens/en-cours.js',
+  './js/screens/fin.js',
+  './js/screens/courbe.js',
+  './js/screens/mois.js',
   './fonts/barlow-condensed-latin-600-normal.woff2',
   './fonts/barlow-condensed-latin-700-normal.woff2',
   './fonts/inter-latin-400-normal.woff2',

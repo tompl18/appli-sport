@@ -2,7 +2,7 @@
 // IMPORTANT : à chaque modification de l'appli, augmenter VERSION.
 // L'iPhone détecte alors la nouvelle version et se met à jour tout seul.
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const CACHE = `appli-sport-${VERSION}`;
 
 const ASSETS = [

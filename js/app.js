@@ -128,6 +128,21 @@ fitViewport();
 window.addEventListener('resize', fitViewport);
 window.addEventListener('orientationchange', () => setTimeout(fitViewport, 300));
 
+// Bloque le zoom par pincement (gestes propres à Safari sur iPhone).
+['gesturestart', 'gesturechange', 'gestureend'].forEach((t) => {
+  document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+});
+// Bloque le zoom par double-tap, même si on tape très vite sur un bouton.
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTouchEnd < 350 && e.target.closest('button, a, label, .btn')) {
+    e.preventDefault();
+    e.target.closest('button, a, label, .btn').click();
+  }
+  lastTouchEnd = now;
+}, { passive: false });
+
 setRenderer(render);
 buildTabbar();
 window.addEventListener('hashchange', () => render(true));

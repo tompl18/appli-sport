@@ -788,3 +788,6 @@ body.has-action.no-tabs #view { padding-bottom: calc(var(--bottom-inset) + 110px
 .lg--today { border: 2px solid var(--accent); }
 .kicker-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .kicker-row .kicker { margin: 0; }
+
+/* Pas de zoom : ni double-tap (appuis rapides sur ±), ni pincement. Seul le défilement reste permis. */
+html, body, * { touch-action: pan-x pan-y; }

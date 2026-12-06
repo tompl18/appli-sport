@@ -31,6 +31,9 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tabbar-h: 58px;
   --kb: 0px; /* hauteur du clavier, mise à jour en JS */
+  /* Écart éventuel entre le bas de la fenêtre et le bord de l'écran (bug iOS, mesuré en JS) */
+  --vp-gap: 0px;
+  --bottom-inset: max(0px, calc(var(--safe-bottom) - var(--vp-gap)));
 
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-text: 'Inter', -apple-system, system-ui, sans-serif;
@@ -431,11 +434,21 @@ body.no-tabs .toast { bottom: calc(var(--safe-bottom) + 16px); }
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  padding: 8px 4px var(--safe-bottom);
+  padding: 8px 4px var(--bottom-inset);
   background: rgba(10, 10, 10, 0.94);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-top: 1px solid #1C1C1C;
+}
+/* Prolonge le fond de la barre sous le bord, pour qu'aucune bande ne reste visible */
+.tabbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 200px;
+  background: #0A0A0A;
 }
 body.no-tabs .tabbar { display: none; }
 .tab {

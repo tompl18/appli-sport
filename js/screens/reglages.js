@@ -247,7 +247,7 @@ export default {
     el.querySelector('[data-reset]').addEventListener('click', doReset);
     appVersion().then((v) => {
       const n = el.querySelector('[data-version]');
-      if (n && v) n.textContent = `Version ${v}`;
+      if (n && v) n.textContent = `Version ${v} · écran ${window.innerHeight} / ${screen.height}`;
     });
   },
 };

@@ -102,6 +102,20 @@ window.addEventListener('store-error', () => {
   toast('Enregistrement impossible : mémoire pleine. Exporte tes données.');
 });
 
+// Certaines versions d'iOS donnent à l'appli installée une fenêtre plus courte que l'écran :
+// on mesure l'écart pour coller la barre d'onglets au vrai bord du bas.
+function fitViewport() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const portrait = window.innerHeight > window.innerWidth;
+  let gap = 0;
+  if (standalone && portrait) gap = Math.max(0, screen.height - window.innerHeight);
+  if (gap > 80) gap = 0; // valeur aberrante : on ignore
+  document.documentElement.style.setProperty('--vp-gap', `${gap}px`);
+}
+fitViewport();
+window.addEventListener('resize', fitViewport);
+window.addEventListener('orientationchange', () => setTimeout(fitViewport, 300));
+
 setRenderer(render);
 buildTabbar();
 window.addEventListener('hashchange', () => render(true));

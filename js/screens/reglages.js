@@ -123,32 +123,38 @@ async function doExport() {
   done();
 }
 
-function pickImport() {
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'application/json,.json';
-  input.addEventListener('change', async () => {
-    const file = input.files?.[0];
-    if (!file) return;
-    let parsed;
-    try {
-      parsed = parseImport(await file.text());
-    } catch (e) {
-      toast(e.message);
-      return;
-    }
-    const when = parsed.exportedAt ? ` du ${dateShortYear(new Date(parsed.exportedAt))}` : '';
-    const ok = await confirmDialog({
-      title: 'Importer',
-      message: `Remplacer toutes les données de l’appli par la sauvegarde${when} ? Les données actuelles seront effacées.`,
-      confirm: 'Remplacer mes données',
-    });
-    if (!ok) return;
-    replaceAll(parsed.data);
-    rerender();
-    toast('Sauvegarde importée');
+function readFile(file) {
+  if (file.text) return file.text();
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(r.error);
+    r.readAsText(file);
   });
-  input.click();
+}
+
+async function handleImport(input) {
+  const file = input.files?.[0];
+  input.value = ''; // permet de rechoisir le même fichier
+  if (!file) return;
+  let parsed;
+  try {
+    parsed = parseImport(await readFile(file));
+  } catch (e) {
+    toast(e.message || 'Lecture du fichier impossible.');
+    return;
+  }
+  const st = parsed.data.settings;
+  const when = parsed.exportedAt ? ` du ${dateShortYear(new Date(parsed.exportedAt))}` : '';
+  const ok = await confirmDialog({
+    title: 'Importer',
+    message: `Sauvegarde${when} : ${int(st.kcal)} kcal, ${int(st.prot)} g de protéines, ${dec2(st.eau / 1000)} L d\u2019eau. Remplacer les données actuelles par celles-ci ?`,
+    confirm: 'Remplacer mes données',
+  });
+  if (!ok) return;
+  replaceAll(parsed.data);
+  rerender();
+  toast('Sauvegarde importée');
 }
 
 async function doReset() {
@@ -223,7 +229,7 @@ export default {
       <h2 class="section-label">Sauvegarde</h2>
       <div class="btn-pair">
         <button class="btn btn--primary btn--md" data-export>Exporter</button>
-        <button class="btn btn--secondary btn--md" data-import>Importer</button>
+        <label class="btn btn--secondary btn--md file-btn">Importer<input type="file" data-import></label>
       </div>
       <p class="note">${lastExport} Exporte avant de changer de téléphone.</p>
 
@@ -236,7 +242,8 @@ export default {
       update((st) => { st.settings.objectifAdapte = e.target.checked; });
     });
     el.querySelector('[data-export]').addEventListener('click', doExport);
-    el.querySelector('[data-import]').addEventListener('click', pickImport);
+    const imp = el.querySelector('[data-import]');
+    imp.addEventListener('change', () => handleImport(imp));
     el.querySelector('[data-reset]').addEventListener('click', doReset);
     appVersion().then((v) => {
       const n = el.querySelector('[data-version]');

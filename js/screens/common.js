@@ -1,4 +1,4 @@
-// Morceaux d'écran réutilisés : en-tête, carte « bientôt disponible ».
+// Morceaux d'écran réutilisés : en-tête et ligne de date.
 
 import { esc, cap, dateLong } from '../format.js';
 import { icon } from '../icons.js';
@@ -37,13 +37,4 @@ export function todayKicker(date = new Date()) {
   else if (p.after) suffix = 'programme terminé';
   else suffix = `semaine ${p.week}`;
   return `${esc(cap(dateLong(date)))} · ${suffix}`;
-}
-
-export function soon(step, what) {
-  return `
-    <section class="card card--soon">
-      <p class="label">Étape ${step}</p>
-      <p class="soon-title">Bientôt ici</p>
-      <p class="muted">${esc(what)}</p>
-    </section>`;
 }

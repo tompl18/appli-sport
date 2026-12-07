@@ -2,7 +2,7 @@
 // IMPORTANT : à chaque modification de l'appli, augmenter VERSION.
 // L'iPhone détecte alors la nouvelle version et se met à jour tout seul.
 
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const CACHE = `appli-sport-${VERSION}`;
 
 const ASSETS = [
@@ -23,6 +23,7 @@ const ASSETS = [
   './js/data/recipe-details.js',
   './js/meals.js',
   './js/nutrition.js',
+  './js/tracking.js',
   './js/scanner.js',
   './js/training.js',
   './js/session.js',
@@ -35,6 +36,7 @@ const ASSETS = [
   './js/screens/repas.js',
   './js/screens/nutrition.js',
   './js/screens/suivi.js',
+  './js/screens/bilan.js',
   './js/screens/reglages.js',
   './js/screens/aliments.js',
   './js/screens/en-cours.js',

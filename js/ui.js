@@ -1,6 +1,6 @@
 // Composants d'interface partagés : feuille du bas, confirmation, message bref.
 
-import { esc } from './format.js';
+import { esc, dec, dec2, parseNum } from './format.js';
 import { icon } from './icons.js';
 
 const layer = () => document.getElementById('layer');
@@ -61,6 +61,50 @@ export function confirmDialog({ title, message, confirm = 'Confirmer', danger = 
         body.querySelector('[data-cancel]').addEventListener('click', () => { answered = true; resolve(false); close(); });
       },
     });
+  });
+}
+
+/**
+ * Feuille de saisie d'un nombre (pesée, pas…).
+ * onSave(valeur) ; onDelete facultatif (bouton « Effacer » si une valeur existe).
+ */
+export function numberSheet({ title, unit, value, mode = 'decimal', min, max, digits = 1, note = '', onSave, onDelete }) {
+  sheet({
+    title,
+    build(body, close) {
+      const shown = value == null ? '' : (digits ? dec2(value) : String(value)).replace(/\s/g, '');
+      body.innerHTML = `
+        <form class="stack-16" novalidate>
+          <label class="big-input">
+            <input type="text" inputmode="${mode}" autocomplete="off" enterkeyhint="done"
+              value="${esc(shown)}" placeholder="0" aria-label="${esc(title)}">
+            <span class="big-input-unit">${esc(unit)}</span>
+          </label>
+          ${note ? `<p class="sheet-text">${esc(note)}</p>` : ''}
+          <p class="field-error" hidden></p>
+          <div class="stack-8">
+            <button class="btn btn--primary" type="submit">Enregistrer</button>
+            ${onDelete && value != null ? '<button class="btn btn--secondary" type="button" data-del>Effacer</button>' : ''}
+          </div>
+        </form>`;
+      const form = body.querySelector('form');
+      const input = form.querySelector('input');
+      const err = form.querySelector('.field-error');
+      setTimeout(() => { input.focus(); input.select(); }, 280);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const x = parseNum(input.value);
+        if (!Number.isFinite(x) || x < min || x > max) {
+          err.textContent = `Entre une valeur entre ${dec(min)} et ${dec(max)}${unit ? ` ${unit}` : ''}.`;
+          err.hidden = false;
+          return;
+        }
+        const f = 10 ** digits;
+        close();
+        onSave(Math.round(x * f) / f);
+      });
+      form.querySelector('[data-del]')?.addEventListener('click', () => { close(); onDelete(); });
+    },
   });
 }
 

@@ -9,6 +9,7 @@ import seance from './screens/seance.js';
 import repas from './screens/repas.js';
 import nutrition from './screens/nutrition.js';
 import suivi from './screens/suivi.js';
+import bilan from './screens/bilan.js';
 import reglages from './screens/reglages.js';
 import aliments from './screens/aliments.js';
 import enCours from './screens/en-cours.js';
@@ -45,6 +46,7 @@ const ROUTES = {
   'repas/planning': planning,
   'repas/courses': courses,
   'repas/recette': recette,
+  'suivi/bilan': bilan,
 };
 
 const view = document.getElementById('view');

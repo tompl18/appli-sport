@@ -218,6 +218,7 @@ export function weekReport(monday, today = new Date()) {
     kcal, prot, eau, pas,
     goal: { kcal: s.kcal, prot: s.prot, eau: s.eau, pas: s.pas },
     energie, sommeil,
+    sautes: days.reduce((t, d) => t + (getState().sautes[isoDate(d)] || []).length, 0),
     records: weekRecords(monday),
     complete: isComplete(monday),
     streak: streak(sunday < today ? sunday : today),

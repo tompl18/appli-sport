@@ -5,7 +5,7 @@ import { FOODS } from './data/foods.js';
 import { DEFAULT_PLAN } from './data/recipes.js';
 
 const KEY = 'appli-sport';
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export function defaults() {
   return {
@@ -41,6 +41,7 @@ export function defaults() {
     poids: {},             // pesées par date, en kg : { 'AAAA-MM-JJ': 82.6 }
     mesures: {},           // mensurations par date, en cm : { 'AAAA-MM-JJ': { taille, poitrine, bras } }
     pas: {},               // pas par date
+    sautes: {},            // repas sautés par date : { 'AAAA-MM-JJ': ['midi'] }
     ajustements: {},       // objectif kcal changé depuis le bilan, par semaine (lundi) : { 'AAAA-MM-JJ': 2200 }
   };
 }
@@ -70,7 +71,8 @@ export function migrate(data) {
   // v2 → v3 : ajout du planning des repas, du journal et des courses.
   // v3 → v4 : ajout de l'eau, des favoris et des produits scannés.
   // v4 → v5 : ajout des pesées, des mensurations et des pas.
-  // Les futures migrations iront ici : if (v < 6) { … }
+  // v5 → v6 : ajout des repas sautés.
+  // Les futures migrations iront ici : if (v < 7) { … }
   fill(data, defaults());
   data.version = SCHEMA_VERSION;
   return data;

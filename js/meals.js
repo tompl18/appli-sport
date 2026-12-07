@@ -111,6 +111,19 @@ export function eatRecipe(recipe, p, moment) {
 
 export const eatenEntry = (moment, date = new Date()) => journalFor(date).find((e) => e.moment === moment);
 
+// --- Repas sautés (je n'ai pas pu manger) ---
+
+export const isSkipped = (moment, date = new Date()) => (getState().sautes[isoDate(date)] || []).includes(moment);
+
+export function setSkipped(moment, on, date = new Date()) {
+  const key = isoDate(date);
+  update((s) => {
+    const list = (s.sautes[key] || []).filter((m) => m !== moment);
+    if (on) list.push(moment);
+    if (list.length) s.sautes[key] = list; else delete s.sautes[key];
+  });
+}
+
 // --- Liste de courses ---
 
 /** Remet les cases à zéro quand une nouvelle semaine commence. */

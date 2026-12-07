@@ -58,6 +58,7 @@ function adviceLines(r, canApply) {
     if (r.sommeil != null) parts.push(`sommeil ${dec(r.sommeil)} / 5`);
     more.push(`Ressenti moyen : ${parts.join(', ')}.${r.sommeil != null && r.sommeil < 3.5 ? ' Vise 7 h de sommeil.' : ''}`);
   }
+  if (r.sautes >= 2) more.push(`${r.sautes} repas sautés cette semaine : garde un skyr ou des œufs durs sous la main pour ne pas rater tes protéines.`);
   if (r.pas != null) more.push(`Pas : ${int(r.pas)} par jour en moyenne, objectif ${int(r.goal.pas)}.`);
 
   const fridayPassed = isoDate(new Date()) > isoDate(addDays(r.monday, 4));

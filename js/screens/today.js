@@ -4,7 +4,7 @@ import { programInfo, startDate } from '../program.js';
 import { getState } from '../store.js';
 import { dateLong, esc, int, dec2, addDays } from '../format.js';
 import { MOMENTS } from '../data/recipes.js';
-import { recipeById, dayGoal, dayKeyOf, momentNow, eatenEntry } from '../meals.js';
+import { recipeById, dayGoal, dayKeyOf, momentNow, eatenEntry, isSkipped } from '../meals.js';
 import { dayTotals, waterFor } from '../nutrition.js';
 import { streak, stepsOn, setSteps } from '../tracking.js';
 import { numberSheet, toast } from '../ui.js';
@@ -84,7 +84,7 @@ function nextMeal() {
   const from = MOMENTS.findIndex((m) => m.id === momentNow(today));
   for (const m of MOMENTS.slice(from)) {
     const slot = plan[dk]?.[m.id];
-    if (slot && recipeById(slot.r) && !eatenEntry(m.id)) return { when: WHEN[m.id], dk, m: m.id, slot };
+    if (slot && recipeById(slot.r) && !eatenEntry(m.id) && !isSkipped(m.id)) return { when: WHEN[m.id], dk, m: m.id, slot };
   }
   const tk = dayKeyOf(addDays(today, 1));
   for (const m of MOMENTS) {

@@ -6,7 +6,7 @@ import { getState, update, food } from '../store.js';
 import { MOMENTS, WEEK_DAYS } from '../data/recipes.js';
 import {
   recipeById, macros, planTotals, dayGoal, dateOfDay, dayKeyOf, momentNow, qtyLabel,
-  eatRecipe, eatenEntry, journalRemove,
+  eatRecipe, eatenEntry, journalRemove, isSkipped, setSkipped,
 } from '../meals.js';
 import { pickRecipe, timeTxt } from './recipe-picker.js';
 import { int, dec, dec2, esc, cap, dateLong, isoDate } from '../format.js';
@@ -28,6 +28,18 @@ export default {
     const p = slot?.p || 1;
     const link = (d, m) => `#/repas?jour=${d}&moment=${m}`;
     const eaten = isToday ? eatenEntry(moment) : null;
+    const skipped = isToday && !eaten && isSkipped(moment);
+    // Boutons « mangé » / « pas pu manger » (aujourd'hui seulement)
+    let eatBtns = '';
+    if (isToday && eaten) {
+      eatBtns = `<button class="btn btn--secondary" data-uneat>${icon('check', 20, 'accent')}Mangé à ${esc(eaten.t.replace(':', ' h '))} · annuler</button>`;
+    } else if (skipped) {
+      eatBtns = `<button class="btn btn--secondary" data-unskip>${icon('close', 20)}Repas sauté · annuler</button>`;
+    } else if (isToday) {
+      eatBtns = `${recipe ? '<button class="btn btn--primary" data-eat>J’ai mangé ce repas</button>' : ''}
+        <button class="btn btn--secondary" data-skip>Je n’ai pas pu manger</button>`;
+    }
+    eatBtns = eatBtns ? `<div class="stack-8 eat-btns">${eatBtns}</div>` : '';
 
     const goal = dayGoal(date);
     const tot = planTotals(dayKey);
@@ -37,6 +49,7 @@ export default {
       card = `<section class="card">
         <p class="card-text muted">Rien de prévu pour ce moment.</p>
         <button class="btn btn--primary" data-change style="margin-top:14px">Choisir une recette</button>
+        ${eatBtns}
       </section>`;
     } else {
       const x = macros(recipe, p);
@@ -69,10 +82,7 @@ export default {
           <a class="btn btn--secondary btn--md" href="#/repas/recette?id=${recipe.id}&p=${p}&jour=${dayKey}&moment=${moment}">Recette détaillée</a>
           <a class="btn btn--secondary btn--md" href="#/repas/recette?id=${recipe.id}&p=${p}&jour=${dayKey}&moment=${moment}&v=courses">${icon('cart', 20)}Courses</a>
         </div>
-        ${isToday ? (eaten
-          ? `<button class="btn btn--secondary" data-uneat style="margin-top:16px">${icon('check', 20, 'accent')}Mangé à ${esc(eaten.t.replace(':', ' h '))} · annuler</button>`
-          : '<button class="btn btn--primary" data-eat style="margin-top:16px">J’ai mangé ce repas</button>')
-          : ''}
+        ${eatBtns}
       </section>`;
     }
 
@@ -84,7 +94,8 @@ export default {
       <div class="moments">
         ${MOMENTS.map((m) => {
           const done = isToday && eatenEntry(m.id);
-          return `<a class="moment ${m.id === moment ? 'on' : ''}" href="${link(dayKey, m.id)}">${m.nom}${done ? ' ✓' : ''}</a>`;
+          const skip = isToday && !done && isSkipped(m.id);
+          return `<a class="moment ${m.id === moment ? 'on' : ''} ${skip ? 'moment--skip' : ''}" href="${link(dayKey, m.id)}"${skip ? ` aria-label="${m.nom}, sauté"` : ''}>${m.nom}${done ? ' ✓' : ''}</a>`;
         }).join('')}
       </div>
       ${card}
@@ -114,6 +125,13 @@ export default {
       const next = MOMENTS[MOMENTS.findIndex((m) => m.id === moment) + 1];
       if (next) go(`repas?jour=${dayKey}&moment=${next.id}`); else rerender();
     });
+    el.querySelector('[data-skip]')?.addEventListener('click', () => {
+      setSkipped(moment, true);
+      toast(`${MOMENTS.find((m) => m.id === moment).nom} : repas sauté`);
+      const next = MOMENTS[MOMENTS.findIndex((m) => m.id === moment) + 1];
+      if (next) go(`repas?jour=${dayKey}&moment=${next.id}`); else rerender();
+    });
+    el.querySelector('[data-unskip]')?.addEventListener('click', () => { setSkipped(moment, false); rerender(); });
     el.querySelector('[data-uneat]')?.addEventListener('click', () => {
       journalRemove(eaten.id); toast('Retiré du journal'); rerender();
     });

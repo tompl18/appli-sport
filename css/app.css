@@ -1156,3 +1156,6 @@ html, body, * { touch-action: pan-x pan-y; }
 .retain p:not(.label) { font-size: 16px; line-height: 1.45; margin-top: 10px; }
 .apply-btn { margin-top: 12px; }
 .retain .applied { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 15px; font-weight: 600; }
+.eat-btns { margin-top: 16px; }
+.moment--skip { text-decoration: line-through; text-decoration-thickness: 1.5px; color: #6A6A6A; }
+.moment--skip.on { color: var(--on-accent); }

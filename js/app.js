@@ -15,6 +15,8 @@ import enCours from './screens/en-cours.js';
 import fin from './screens/fin.js';
 import courbe from './screens/courbe.js';
 import mois from './screens/mois.js';
+import planning from './screens/planning.js';
+import courses from './screens/courses.js';
 import { getState } from './store.js';
 import { keepAwake } from './wakelock.js';
 
@@ -39,6 +41,8 @@ const ROUTES = {
   'seance/fin': fin,
   'seance/exercice': courbe,
   'seance/mois': mois,
+  'repas/planning': planning,
+  'repas/courses': courses,
 };
 
 const view = document.getElementById('view');
@@ -62,6 +66,7 @@ function render(resetScroll = true) {
   cleanup = null;
   const y = window.scrollY;
   view.innerHTML = '';
+  if (key !== currentKey) delete view.dataset.scrolledTo;
   view.dataset.screen = key.replace('/', '-');
   cleanup = screen.render(view, params) || null;
 

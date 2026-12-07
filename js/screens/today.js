@@ -10,7 +10,7 @@ import { go } from '../nav.js';
 const ETAPES = [
   ['Structure, design, Réglages, sauvegarde', true],
   ['Séances, chrono, courbes et records', true],
-  ['Repas, planning et courses', false],
+  ['Repas, planning et courses', true],
   ['Nutrition, favoris et scan', false],
   ['Suivi, bilan et écran Aujourd’hui complet', false],
 ];

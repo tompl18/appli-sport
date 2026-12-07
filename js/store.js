@@ -2,9 +2,10 @@
 // avec un numéro de version pour pouvoir faire évoluer la structure sans rien perdre.
 
 import { FOODS } from './data/foods.js';
+import { DEFAULT_PLAN } from './data/recipes.js';
 
 const KEY = 'appli-sport';
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export function defaults() {
   return {
@@ -26,6 +27,10 @@ export function defaults() {
     workouts: [],          // séances enregistrées
     active: null,          // séance en cours (survit à un rechargement)
     exNotes: {},           // ma note par exercice (réglage machine, sensation…)
+    // Étape 3 : repas
+    plan: structuredClone(DEFAULT_PLAN), // recette et portion par jour et par moment
+    journal: {},           // ce que j'ai mangé, par date : { 'AAAA-MM-JJ': [ … ] }
+    courses: { week: null, checked: {}, extras: [] }, // liste de courses de la semaine
   };
 }
 
@@ -51,7 +56,8 @@ export function migrate(data) {
     throw new Error('Ces données viennent d’une version plus récente de l’appli. Mets l’appli à jour puis réessaie.');
   }
   // v1 → v2 : ajout des séances (les valeurs par défaut sont complétées ci-dessous).
-  // Les futures migrations iront ici : if (v < 3) { … }
+  // v2 → v3 : ajout du planning des repas, du journal et des courses.
+  // Les futures migrations iront ici : if (v < 4) { … }
   fill(data, defaults());
   data.version = SCHEMA_VERSION;
   return data;
@@ -73,6 +79,9 @@ function load() {
 
 let state = load();
 const listeners = new Set();
+
+// Enregistre tout de suite les données mises à jour vers la structure actuelle.
+try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* signalé au prochain enregistrement */ }
 
 export const getState = () => state;
 

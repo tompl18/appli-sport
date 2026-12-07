@@ -11,7 +11,7 @@ const ETAPES = [
   ['Structure, design, Réglages, sauvegarde', true],
   ['Séances, chrono, courbes et records', true],
   ['Repas, planning et courses', true],
-  ['Nutrition, favoris et scan', false],
+  ['Nutrition, favoris et scan', true],
   ['Suivi, bilan et écran Aujourd’hui complet', false],
 ];
 

@@ -5,7 +5,7 @@ import { FOODS } from './data/foods.js';
 import { DEFAULT_PLAN } from './data/recipes.js';
 
 const KEY = 'appli-sport';
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export function defaults() {
   return {
@@ -32,6 +32,11 @@ export function defaults() {
     journal: {},           // ce que j'ai mangé, par date : { 'AAAA-MM-JJ': [ … ] }
     courses: { week: null, checked: {}, extras: [] }, // liste de courses de la semaine
     recipeChecks: {},      // cases cochées de la liste de courses d'une recette, par recette
+    // Étape 4 : nutrition
+    eau: {},               // eau bue par date, en ml
+    favoris: ['poulet-cuit', 'riz-cru', 'pates', 'skyr', 'oeuf'], // favoris au gramme
+    favGrams: {},          // dernier poids saisi pour chaque favori
+    produits: {},          // produits scannés (Open Food Facts), gardés pour les revoir hors ligne
   };
 }
 
@@ -58,7 +63,8 @@ export function migrate(data) {
   }
   // v1 → v2 : ajout des séances (les valeurs par défaut sont complétées ci-dessous).
   // v2 → v3 : ajout du planning des repas, du journal et des courses.
-  // Les futures migrations iront ici : if (v < 4) { … }
+  // v3 → v4 : ajout de l'eau, des favoris et des produits scannés.
+  // Les futures migrations iront ici : if (v < 5) { … }
   fill(data, defaults());
   data.version = SCHEMA_VERSION;
   return data;

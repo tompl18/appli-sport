@@ -31,6 +31,7 @@ export function defaults() {
     plan: structuredClone(DEFAULT_PLAN), // recette et portion par jour et par moment
     journal: {},           // ce que j'ai mangé, par date : { 'AAAA-MM-JJ': [ … ] }
     courses: { week: null, checked: {}, extras: [] }, // liste de courses de la semaine
+    recipeChecks: {},      // cases cochées de la liste de courses d'une recette, par recette
   };
 }
 

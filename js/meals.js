@@ -121,7 +121,7 @@ export function ensureCoursesWeek(date = new Date()) {
   }
 }
 
-function buyLabel(f, g) {
+export function buyLabel(f, g) {
   if (f.achat === 'nombre') return `${Math.ceil(g / f.unite - 0.05)}`;
   if (f.achat === 'pieces') return `${Math.ceil(g / f.unite - 0.05)} × ${f.unite} g`;
   if (g >= 1000) return `${dec(Math.round(g / 100) / 10)} kg`;
@@ -165,4 +165,20 @@ export function shoppingList() {
   const out = groups.filter((g) => g.items.length);
   if (autres.items.length) out.push(autres);
   return out;
+}
+
+/** Achats pour une seule recette : portion × nombre de repas, triés par rayon. */
+export function recipeShopping(recipe, p = 1, n = 1) {
+  const checked = getState().recipeChecks?.[recipe.id] || {};
+  const items = [];
+  for (const ing of recipe.ingredients) {
+    const f = food(ing.food);
+    if (!f) continue;
+    items.push({ key: ing.food, nom: f.courses || f.nom, rayon: f.rayon, qty: buyLabel(f, ing.g * p * n), checked: !!checked[ing.food] });
+  }
+  for (const ex of recipe.extras) {
+    const k = Math.ceil(ex.qte * p * n - 0.05);
+    items.push({ key: `x:${ex.id}`, nom: `${ex.nom}${k > 1 ? 's' : ''}`, rayon: ex.rayon, qty: `${k}`, checked: !!checked[`x:${ex.id}`] });
+  }
+  return RAYONS.flatMap((r) => items.filter((i) => i.rayon === r));
 }

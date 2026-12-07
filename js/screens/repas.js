@@ -65,6 +65,10 @@ export default {
         <ol class="steps-list">
           ${recipe.etapes.map((e) => `<li>${esc(e)}</li>`).join('')}
         </ol>
+        <div class="btn-pair recipe-links">
+          <a class="btn btn--secondary btn--md" href="#/repas/recette?id=${recipe.id}&p=${p}&jour=${dayKey}&moment=${moment}">Recette détaillée</a>
+          <a class="btn btn--secondary btn--md" href="#/repas/recette?id=${recipe.id}&p=${p}&jour=${dayKey}&moment=${moment}&v=courses">${icon('cart', 20)}Courses</a>
+        </div>
         ${isToday ? (eaten
           ? `<button class="btn btn--secondary" data-uneat style="margin-top:16px">${icon('check', 20, 'accent')}Mangé à ${esc(eaten.t.replace(':', ' h '))} · annuler</button>`
           : '<button class="btn btn--primary" data-eat style="margin-top:16px">J’ai mangé ce repas</button>')
